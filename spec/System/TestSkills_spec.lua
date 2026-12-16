@@ -2805,6 +2805,29 @@ describe("TestSkills", function()
 		assert.are.equals(round(expectedAverageEffect, 4), round(build.calcsTab.calcsOutput.AvgAncestralEmpowermentCombinedDamageEffect, 4))
 	end)
 
+	it("applies Surge of the Tide to alternating Rampage slams", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: Unique
+			Surge of the Tide
+			Lumbering Talisman
+			Implicits: 0
+			275% increased Physical Damage
+			40% increased Armour
+			12% reduced Attack Speed
+			+25 to Strength
+			Every second Slam Skill you use while Shapeshifted is Ancestrally Boosted
+			Every second Strike Skill you use while Shapeshifted is Ancestrally Boosted
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Rampage 20/0  1")
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.calcsOutput
+		assert.are.equal(50, output.BoostedAttackUptimeRatio)
+		assert.are.equal(50, output.ExertedAttackUptimeRatio)
+		assert.are.equal(1.15, round(output.MainHand.AncestralEmpowermentDamageEffect, 2))
+	end)
+
 	it("calculates effects of parry debuff correctly", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWooden Club")
 		build.itemsTab:AddDisplayItem()

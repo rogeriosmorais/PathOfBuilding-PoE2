@@ -2762,6 +2762,10 @@ local specialModList = {
 		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }),
 		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }),
 	},
+	["every second slam skill you use while shapeshifted is ancestrally boosted"] = {
+		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Shapeshifted" }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }, { type = "Condition", var = "SkillIsTriggered", neg = true }),
+		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Shapeshifted" }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }, { type = "Condition", var = "SkillIsTriggered", neg = true }),
+	},
 	-- Leech Related
 	["life leech is instant"] = { mod("InstantLifeLeech", "BASE", 100), },
 	["mana leech is instant"] = { mod("InstantManaLeech", "BASE", 100), },
